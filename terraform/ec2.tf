@@ -11,6 +11,7 @@ data "aws_ssm_parameter" "ubuntu_ami" {
 resource "aws_instance" "museum_server" {
   ami                    = data.aws_ssm_parameter.ubuntu_ami.value
   instance_type          = "t3.micro"
+  iam_instance_profile = aws_iam_instance_profile.museum_instance_profile.name
   subnet_id              = aws_subnet.museum_public_subnet.id
   vpc_security_group_ids = [aws_security_group.museum_web_sg.id]
 
