@@ -4,9 +4,10 @@
 
 resource "aws_security_group" "museum_web_sg" {
   name        = "heritage-legacy-museum-sg"
-  description = "Allow web traffic and authorized SSH access"
+  description = "Allow public web traffic and outbound connections"
   vpc_id      = aws_vpc.museum_vpc.id
 
+  # Allow HTTP traffic
   ingress {
     description = "Allow HTTP traffic"
     from_port   = 80
@@ -15,6 +16,7 @@ resource "aws_security_group" "museum_web_sg" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
+  # Allow HTTPS traffic
   ingress {
     description = "Allow HTTPS traffic"
     from_port   = 443
@@ -23,14 +25,7 @@ resource "aws_security_group" "museum_web_sg" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
-  ingress {
-    description = "Allow SSH from authorized IP"
-    from_port   = 22
-    to_port     = 22
-    protocol    = "tcp"
-    cidr_blocks = ["YOUR_PUBLIC_IP/32"]
-  }
-
+  # Allow outbound traffic
   egress {
     from_port   = 0
     to_port     = 0
@@ -43,3 +38,4 @@ resource "aws_security_group" "museum_web_sg" {
     Environment = var.environment
   }
 }
+
