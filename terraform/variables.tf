@@ -10,3 +10,9 @@ variable "environment" {
   type        = string
   default     = "dev"
 }
+
+variable "project_name" {
+  description = "Name of the museum project"
+  type        = string
+  default     = "The Heritage & Legacy Museum"
+}
